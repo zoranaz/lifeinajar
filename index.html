@@ -219,7 +219,6 @@
   .courses li { padding: .55rem 0; border-bottom: 1px solid var(--line); }
   .courses li:last-child { border-bottom: 0; }
   @media (max-width: 900px) { .teach { grid-template-columns: 1fr; } }
-  #book { scroll-margin-top: 90px; }
 </style>
 </head>
 <body>
@@ -229,12 +228,12 @@
     <a class="brand" href="#top">Life in a Jar<span>.</span></a>
     <ul>
       <li><a href="#research">Research</a></li>
+      <li><a href="#book">Book</a></li>
+      <li><a href="https://softmatterbook.online/" target="_blank" rel="noopener">Book website ↗</a></li>
       <li><a href="#people">People</a></li>
       <li><a href="#publications">Publications</a></li>
       <li><a href="#pi">PI</a></li>
       <li><a href="#teaching">Teaching</a></li>
-      <li><a href="#book">Book</a></li>
-      <li><a href="https://softmatterbook.online/" target="_blank" rel="noopener">Book website ↗</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </div>
@@ -328,9 +327,24 @@
       </div>
 </section>
 
+<section id="book">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">02</span><h2>Book</h2></div>
+    <div class="book">
+      <a href="https://softmatterbook.online/" target="_blank" rel="noopener" style="border:0"><img src="media/softmatter-book.jpg" alt="Cover of Soft Matter: Concepts, Phenomena, and Applications"></a>
+      <div>
+        <h3>Soft Matter: Concepts, Phenomena, and Applications</h3>
+        <p class="by">W. van Saarloos, V. Vitelli &amp; Z. Zeravcic</p>
+        <p style="color:var(--muted)">Princeton University Press, 2024. A graduate textbook covering the whole field.</p>
+        <div class="refs"><a href="https://softmatterbook.online/" target="_blank" rel="noopener">Book website →</a><a href="https://press.princeton.edu/isbn/9780691191300" target="_blank" rel="noopener">Princeton University Press →</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="people">
   <div class="wrap">
-    <div class="sec-head"><span class="num">02</span><h2>People</h2></div>
+    <div class="sec-head"><span class="num">03</span><h2>People</h2></div>
     <div class="people">
       <div class="person pi"><div class="avatar g">ZZ</div><div><b>Zorana Zeravcic</b><span>PI · Maître de Conférences, ESPCI · <a href="#pi">more about Zorana</a> · <a href="https://scholar.google.com/citations?user=SIXfQusAAAAJ" target="_blank" rel="noopener">Google Scholar</a></span></div></div>
       <div class="person"><div class="avatar c">RvM</div><div><b>Dr. Ryan van Mastrigt</b><span>Postdoc · <a href="https://scholar.google.com/citations?user=ZOTmFoUAAAAJ" target="_blank" rel="noopener">Google Scholar</a></span></div></div>
@@ -358,7 +372,7 @@
 
 <section id="publications">
   <div class="wrap">
-    <div class="sec-head"><span class="num">03</span><h2>Publications</h2></div>
+    <div class="sec-head"><span class="num">04</span><h2>Publications</h2></div>
     <p style="color:var(--muted)">Selected papers. The full list is on <a href="https://scholar.google.com/citations?user=SIXfQusAAAAJ&amp;hl=en">Google Scholar</a>.</p>
     <ul class="pubs">
       <li><span class="yr">2026</span><div><a class="t" href="https://arxiv.org/abs/2608.28554" style="border:0;color:var(--ink)">Machine learned designs of functional colloidal foldamers</a><span class="a">R. van Mastrigt, <b>Z. Zeravcic</b></span> · <span class="v">arXiv:2608.28554 (preprint)</span></div></li>
@@ -394,15 +408,11 @@
 
 <section id="pi">
   <div class="wrap">
-    <div class="sec-head"><span class="num">04</span><h2>Zorana Zeravcic</h2></div>
+    <div class="sec-head"><span class="num">05</span><h2>Zorana Zeravcic</h2></div>
     <div class="about-one">
       <div>
         <p>Zorana is a theoretical physicist and Maître de Conférences at ESPCI Paris, where she has worked since 2016. Since 2018 she has been in the <a href="https://www.gulliver.espci.fr/">Gulliver Lab</a>. Before Paris she was a postdoc in the Living Matter Lab at <a href="https://www.rockefeller.edu/">Rockefeller University</a> and a George F. Carrier Fellow at <a href="https://seas.harvard.edu/">Harvard SEAS</a>. She did her PhD at the <a href="https://www.lorentz.leidenuniv.nl/">Instituut-Lorentz</a> in Leiden, working on vibrations and jamming in disordered granular matter, and studied theoretical physics in Belgrade.</p>
         <p>She teaches at ESPCI and co-organises the Soft Matter and Biophysics track of the ICFP Master 2 program (see <a href="#teaching">Teaching</a>).</p>
-        <div class="mini-book" id="book">
-          <img src="media/softmatter-book.jpg" alt="Cover of Soft Matter: Concepts, Phenomena, and Applications">
-          <div><b><a href="https://press.princeton.edu/isbn/9780691191300">Soft Matter: Concepts, Phenomena, and Applications</a></b><span>W. van Saarloos, V. Vitelli &amp; Z. Zeravcic · Princeton University Press, 2024. A graduate textbook covering the whole field.</span><div class="refs"><a href="https://softmatterbook.online/">Book website →</a><a href="https://press.princeton.edu/isbn/9780691191300">Princeton University Press →</a></div></div>
-        </div>
       </div>
     </div>
   </div>
@@ -410,7 +420,7 @@
 
 <section id="teaching">
   <div class="wrap">
-    <div class="sec-head"><span class="num">05</span><h2>Teaching</h2></div>
+    <div class="sec-head"><span class="num">06</span><h2>Teaching</h2></div>
     <div class="teach">
       <div class="card feature">
         <h3>ICFP Master 2, Paris</h3>
@@ -427,7 +437,7 @@
 
 <section id="contact">
   <div class="wrap">
-    <div class="sec-head"><span class="num">06</span><h2>Contact</h2></div>
+    <div class="sec-head"><span class="num">07</span><h2>Contact</h2></div>
     <div class="contact">
       <div class="card">
         <h3>Write to us</h3>
