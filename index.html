@@ -3,7 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Life in a Jar · Zeravcic group, ESPCI Paris</title>
+<title>Life in a Jar · Zorana Zeravcic group, ESPCI Paris</title>
+<link rel="canonical" href="https://zoranaz.github.io/lifeinajar/">
+<meta property="og:title" content="Life in a Jar · Zorana Zeravcic group, ESPCI Paris">
+<meta property="og:description" content="Theory and simulation of artificial living matter. Zorana Zeravcic's group at the Gulliver Lab, ESPCI Paris – PSL.">
+<meta property="og:url" content="https://zoranaz.github.io/lifeinajar/">
+<meta property="og:image" content="https://zoranaz.github.io/lifeinajar/media/hero-poster.jpg">
+<meta property="og:type" content="website">
 <meta name="description" content="Life in a Jar, the Zeravcic group at the Gulliver Lab, ESPCI Paris – PSL. Theory and simulation of artificial living matter: self-assembly, folding, catalysis and self-replication with programmable building blocks.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -202,6 +208,17 @@
   .mini-book b { font-size: 1.35rem !important; margin-bottom: .4rem; }
   .mini-book span { font-size: 1rem !important; }
   @media (max-width: 600px) { .mini-book { flex-direction: column; align-items: flex-start; } .mini-book img { width: 140px !important; } }
+  .teach { display: grid; grid-template-columns: 1.6fr 1fr; gap: 1.4rem; align-items: stretch; }
+  .teach .card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 1.8rem 2rem; }
+  .teach .feature { border-color: rgba(252,209,0,.45); background: linear-gradient(120deg, rgba(252,209,0,.08), var(--panel) 60%); }
+  .teach .feature h3 { font-size: 1.55rem; color: var(--gold); margin: .6rem 0 .8rem; }
+  .teach h3 { font-size: 1.2rem; margin-bottom: .8rem; }
+  .teach p { color: var(--muted); }
+  .teach .tag { display: inline-block; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: #08090b; background: var(--gold); border-radius: 999px; padding: .25rem .7rem; font-weight: 600; }
+  .courses { list-style: none; padding: 0; margin: 0; }
+  .courses li { padding: .55rem 0; border-bottom: 1px solid var(--line); }
+  .courses li:last-child { border-bottom: 0; }
+  @media (max-width: 900px) { .teach { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -214,6 +231,7 @@
       <li><a href="#people">People</a></li>
       <li><a href="#publications">Publications</a></li>
       <li><a href="#pi">PI</a></li>
+      <li><a href="#teaching">Teaching</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </div>
@@ -236,7 +254,7 @@
       <div class="pills">
         <a class="primary" href="#research">Our research</a>
         <a href="#people">People</a>
-        <a href="https://www.gulliver.espci.fr/">Gulliver Lab</a>
+        <a href="#teaching">Teaching</a>
       </div>
     </div>
     <div class="hero-video">
@@ -377,7 +395,7 @@
     <div class="about-one">
       <div>
         <p>Zorana is a theoretical physicist and Maître de Conférences at ESPCI Paris, where she has worked since 2016. Since 2018 she has been in the <a href="https://www.gulliver.espci.fr/">Gulliver Lab</a>. Before Paris she was a postdoc in the Living Matter Lab at <a href="https://www.rockefeller.edu/">Rockefeller University</a> and a George F. Carrier Fellow at <a href="https://seas.harvard.edu/">Harvard SEAS</a>. She did her PhD at the <a href="https://www.lorentz.leidenuniv.nl/">Instituut-Lorentz</a> in Leiden, working on vibrations and jamming in disordered granular matter, and studied theoretical physics in Belgrade.</p>
-        <p>She teaches Mechanics of Materials, Python and Deep Learning at ESPCI, and Soft Matter in the <a href="https://www.phys.ens.fr/en/formations/m2-icfp">ICFP Master 2 program</a>, where she co-organises the Soft Matter and Biophysics track.</p>
+        <p>She teaches at ESPCI and co-organises the Soft Matter and Biophysics track of the ICFP Master 2 program (see <a href="#teaching">Teaching</a>).</p>
         <div class="mini-book">
           <img src="media/softmatter-book.jpg" alt="Cover of Soft Matter: Concepts, Phenomena, and Applications">
           <div><b><a href="https://press.princeton.edu/isbn/9780691191300">Soft Matter: Concepts, Phenomena, and Applications</a></b><span>W. van Saarloos, V. Vitelli &amp; Z. Zeravcic · Princeton University Press, 2024. A graduate textbook covering the whole field.</span><div class="refs"><a href="https://softmatterbook.online/">Book website →</a><a href="https://press.princeton.edu/isbn/9780691191300">Princeton University Press →</a></div></div>
@@ -387,9 +405,27 @@
   </div>
 </section>
 
+<section id="teaching">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">05</span><h2>Teaching</h2></div>
+    <div class="teach">
+      <div class="card feature">
+        <span class="tag">Co-organiser</span>
+        <h3>ICFP Master 2 · Soft Matter and Biophysics track</h3>
+        <p>Zorana co-organises the Soft Matter and Biophysics track of the ICFP (International Centre for Fundamental Physics) Master 2 program in Paris, and teaches its Soft Matter course.</p>
+        <div class="refs"><a href="https://www.phys.ens.fr/en/formations/m2-icfp" target="_blank" rel="noopener">ICFP Master 2 →</a></div>
+      </div>
+      <div class="card">
+        <h3>ESPCI Paris</h3>
+        <ul class="courses"><li>Mechanics of Materials</li><li>Python</li><li>Deep Learning</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="contact">
   <div class="wrap">
-    <div class="sec-head"><span class="num">05</span><h2>Contact</h2></div>
+    <div class="sec-head"><span class="num">06</span><h2>Contact</h2></div>
     <div class="contact">
       <div class="card">
         <h3>Write to us</h3>
@@ -398,7 +434,7 @@
       </div>
       <div class="card">
         <h3>Find us</h3>
-        <address>Gulliver Lab<br>ESPCI Paris – PSL University<br>10 rue Vauquelin<br>75231 Paris Cedex 05, France</address>
+        <address><a href="https://www.gulliver.espci.fr/" target="_blank" rel="noopener">Gulliver Lab</a><br>ESPCI Paris – PSL University<br>10 rue Vauquelin<br>75231 Paris Cedex 05, France</address>
       </div>
     </div>
   </div>
