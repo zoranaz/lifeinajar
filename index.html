@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Life in a Jar · Zeravcic group, ESPCI Paris</title>
+<meta name="description" content="Life in a Jar, the Zeravcic group at the Gulliver Lab, ESPCI Paris – PSL. Theory and simulation of artificial living matter: self-assembly, folding, catalysis and self-replication with programmable building blocks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #08090b;
+    --panel: #121419;
+    --panel-2: #191c22;
+    --ink: #eceef2;
+    --muted: #9aa1ad;
+    --line: #262a32;
+    --cyan: #1fd0f5;
+    --gold: #fcd100;
+    --red: #e0442e;
+    --max: 1120px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.65 "Inter", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--cyan); text-decoration: none; border-bottom: 1px solid rgba(31,208,245,.35); }
+  a:hover { color: var(--gold); border-color: var(--gold); }
+  h1, h2, h3 { font-family: "Space Grotesk", system-ui, sans-serif; line-height: 1.15; margin: 0; }
+  p { margin: 0 0 1rem; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding-inline: 1.5rem; }
+  video, img { display: block; max-width: 100%; }
+
+  /* Nav */
+  nav { position: fixed; inset: 0 0 auto 0; z-index: 20; background: rgba(8,9,11,.82); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  nav .brand { border: 0; color: var(--ink); font-family: "Space Grotesk"; font-weight: 700; letter-spacing: .01em; }
+  nav .brand span { color: var(--cyan); }
+  nav ul { list-style: none; display: flex; gap: 1.5rem; margin: 0; padding: 0; font-size: .9rem; }
+  nav ul a { border: 0; color: var(--muted); }
+  nav ul a:hover { color: var(--gold); }
+
+  /* Hero */
+  .hero { min-height: 100vh; display: grid; align-items: center; padding: 90px 0 40px; position: relative; overflow: hidden; }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 3rem; align-items: center; }
+  .hero .kicker { font-family: "Space Grotesk"; color: var(--gold); letter-spacing: .25em; text-transform: uppercase; font-size: .85rem; font-weight: 500; margin-bottom: 1.2rem; }
+  .hero h1 { font-size: clamp(2.8rem, 6.4vw, 5.2rem); font-weight: 700; letter-spacing: -.02em; color: var(--cyan); }
+  .hero .role { color: var(--muted); font-size: 1.1rem; margin: 1rem 0 1.8rem; }
+  .hero .lede { font-size: 1.25rem; max-width: 30em; margin-bottom: 2rem; }
+  .hero .lede em { font-style: normal; color: var(--gold); }
+  .hero-video { aspect-ratio: 1; width: 100%; max-width: 560px; justify-self: end; border-radius: 50%; overflow: hidden;
+    box-shadow: 0 0 0 1px var(--line), 0 0 120px rgba(31,208,245,.12); }
+  .hero-video video { width: 100%; height: 100%; object-fit: cover; }
+  .pills { display: flex; flex-wrap: wrap; gap: .6rem; }
+  .pills a { border: 1px solid var(--line); border-radius: 999px; padding: .5rem 1.05rem; color: var(--ink); font-size: .92rem; background: var(--panel); }
+  .pills a:hover { border-color: var(--gold); color: var(--gold); }
+  .pills a.primary { background: var(--cyan); color: #04151a; border-color: var(--cyan); font-weight: 600; }
+  .pills a.primary:hover { background: var(--gold); border-color: var(--gold); color: #1a1500; }
+  .scroll-hint { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); color: var(--muted); font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; }
+
+  /* Sections */
+  section { padding: 6rem 0; border-top: 1px solid var(--line); }
+  .sec-head { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 2.5rem; }
+  .sec-head .num { font-family: "Space Grotesk"; color: var(--gold); font-size: .95rem; }
+  .sec-head h2 { font-size: clamp(2rem, 4vw, 2.8rem); }
+
+  /* About */
+  .about-grid { display: grid; grid-template-columns: 320px 1fr; gap: 3.5rem; align-items: start; }
+  .photo { position: relative; }
+  .photo img { width: 100%; border-radius: 18px; }
+  .photo::after { content: ""; position: absolute; width: 70px; height: 70px; border-radius: 50%; background: var(--gold); right: -18px; bottom: -18px; z-index: -1; }
+  .photo::before { content: ""; position: absolute; width: 44px; height: 44px; border-radius: 50%; background: var(--cyan); right: 46px; bottom: -30px; z-index: -1; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-top: 2rem; }
+  .fact { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 1rem 1.15rem; }
+  .fact b { display: block; font-family: "Space Grotesk"; color: var(--gold); font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; margin-bottom: .25rem; }
+  .fact span { font-size: .95rem; }
+
+  /* Research */
+  .intro { font-size: 1.15rem; max-width: 46em; }
+  .intro strong { color: var(--cyan); font-weight: 600; }
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 3rem; }
+  .tile { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
+  .tile .media { aspect-ratio: 1; background: #000; overflow: hidden; }
+  .tile .media video, .tile .media img { width: 100%; height: 100%; object-fit: cover; }
+  .tile .body { padding: 1.2rem 1.3rem 1.4rem; }
+  .tile h3 { font-size: 1.2rem; margin-bottom: .4rem; }
+  .tile h3 .dot { display: inline-block; width: .6em; height: .6em; border-radius: 50%; margin-right: .45rem; vertical-align: .05em; }
+  .tile p { color: var(--muted); font-size: .95rem; margin: 0; }
+  .tile.wide { grid-column: span 2; flex-direction: row; }
+  .tile.full { grid-column: 1 / -1; }
+  .tile .media.split { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--line); }
+  .tile.full .media { aspect-ratio: 900 / 534; background: #000; }
+  .tile.full .media video { object-fit: contain; }
+  .tile.wide .media { aspect-ratio: auto; width: 46%; flex-shrink: 0; background: #e9f4f7; }
+  .tile.wide .media img { object-fit: contain; padding: 1.2rem; }
+  .tile.wide .body { align-self: center; padding: 2rem; }
+  .tile.wide h3 { font-size: 1.6rem; color: var(--gold); }
+  .tile.wide p { font-size: 1.02rem; }
+  .svg-media { display: grid; place-items: center; }
+  .svg-media svg { width: 78%; }
+
+  .earlier { margin-top: 2.5rem; color: var(--muted); max-width: 46em; }
+  .earlier b { color: var(--ink); }
+
+  /* Book */
+  .book { display: grid; grid-template-columns: 240px 1fr; gap: 3rem; align-items: center; background: linear-gradient(120deg, #0e2a33, #121419 60%); border: 1px solid var(--line); border-radius: 22px; padding: 2.5rem; }
+  .book img { border-radius: 6px; box-shadow: 0 20px 50px rgba(0,0,0,.6); }
+  .book h3 { font-size: 1.9rem; margin-bottom: .6rem; }
+  .book .by { color: var(--cyan); margin-bottom: 1rem; }
+
+  /* Group */
+  .people { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
+  .person { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 1rem 1.2rem; display: flex; gap: .9rem; align-items: center; }
+  .avatar { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-family: "Space Grotesk"; font-weight: 700; font-size: .95rem; flex-shrink: 0; }
+  .avatar.c { background: var(--cyan); color: #04151a; }
+  .avatar.g { background: var(--gold); color: #1a1500; }
+  .avatar.o { background: var(--panel-2); color: var(--muted); border: 1px solid var(--line); }
+  .person b { display: block; font-weight: 600; }
+  .person span { color: var(--muted); font-size: .88rem; }
+  h3.sub { font-size: 1.05rem; color: var(--muted); font-weight: 500; letter-spacing: .1em; text-transform: uppercase; margin: 2.5rem 0 1rem; }
+  .join { margin-top: 2.5rem; padding: 1.4rem 1.6rem; border-left: 4px solid var(--gold); background: var(--panel); border-radius: 0 14px 14px 0; }
+
+  /* Publications */
+  .pubs { list-style: none; padding: 0; margin: 0; }
+  .pubs li { display: grid; grid-template-columns: 70px 1fr; gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+  .pubs .yr { font-family: "Space Grotesk"; color: var(--gold); font-weight: 500; }
+  .pubs .t { font-weight: 600; display: block; }
+  .pubs .a { color: var(--muted); font-size: .93rem; }
+  .pubs .a b { color: var(--cyan); font-weight: 500; }
+  .pubs .v { font-size: .93rem; font-style: italic; color: var(--ink); }
+  details { margin-top: 1.5rem; }
+  summary { cursor: pointer; color: var(--cyan); font-weight: 500; padding: .6rem 0; }
+  summary:hover { color: var(--gold); }
+
+  /* Teaching */
+  .teach { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+  .teach div { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 1.2rem; }
+  .teach b { display: block; font-family: "Space Grotesk"; font-size: 1.1rem; margin-bottom: .2rem; }
+  .teach span { color: var(--muted); font-size: .9rem; }
+
+  /* Contact */
+  .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .contact .card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 1.8rem; }
+  .contact h3 { font-size: 1.1rem; color: var(--gold); margin-bottom: .8rem; }
+  address { font-style: normal; }
+
+  footer { padding: 2.5rem 0; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+
+  @media (max-width: 900px) {
+    .hero-grid, .about-grid, .book, .contact { grid-template-columns: 1fr; }
+    .hero-video { justify-self: center; max-width: 380px; order: -1; }
+    .tiles { grid-template-columns: 1fr 1fr; }
+    .tile.wide, .tile.full { grid-column: 1 / -1; }
+    .about-grid .photo { max-width: 300px; }
+    .book img { max-width: 200px; }
+    nav ul { display: none; }
+    .scroll-hint { display: none; }
+  }
+  @media (max-width: 600px) {
+    .tiles { grid-template-columns: 1fr; }
+    .tile.wide, .tile.full { grid-column: auto; flex-direction: column; }
+    .tile.wide .media { width: 100%; }
+    section { padding: 4rem 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  .person.pi { grid-column: 1 / -1; padding: 1.3rem 1.4rem; border-color: rgba(252,209,0,.35); }
+  .person.pi .avatar { width: 56px; height: 56px; font-size: 1.05rem; }
+  .person.pi b { font-size: 1.1rem; }
+  .mini-book { display: flex; gap: 1.2rem; align-items: center; margin-top: 2rem; background: linear-gradient(120deg, #0e2a33, #121419 70%); border: 1px solid var(--line); border-radius: 16px; padding: 1.2rem; }
+  .mini-book img { width: 90px; border-radius: 4px; box-shadow: 0 10px 25px rgba(0,0,0,.5); flex-shrink: 0; }
+  .mini-book b { display: block; font-family: "Space Grotesk"; font-size: 1.1rem; }
+  .mini-book span { color: var(--muted); font-size: .92rem; }
+  .hero .ask { font-family: "Space Grotesk"; font-size: 1.35rem; margin: 0 0 .5rem; }
+  .qs { list-style: none; padding: 0; margin: 0 0 1.4rem; font-family: "Space Grotesk"; font-size: clamp(1.4rem, 2.6vw, 1.9rem); font-weight: 500; line-height: 1.35; }
+  .qs li { color: var(--gold); opacity: 0; transform: translateY(8px); animation: qin .6s ease forwards; }
+  .qs li:nth-child(2) { color: var(--cyan); animation-delay: .5s; }
+  .qs li:nth-child(3) { animation-delay: 1s; }
+  .qs li:nth-child(4) { color: var(--cyan); animation-delay: 1.5s; }
+  @keyframes qin { to { opacity: 1; transform: none; } }
+  .hero .lede { font-size: 1.05rem; color: var(--muted); }
+  @media (prefers-reduced-motion: reduce) { .qs li { animation: none; opacity: 1; transform: none; } }
+  .refs { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .9rem; }
+  .refs a { border: 1px solid var(--line); border-radius: 999px; padding: .2rem .7rem; font-size: .8rem; color: var(--cyan); background: var(--panel-2); }
+  .refs a:hover { border-color: var(--gold); color: var(--gold); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">Life in a Jar<span>.</span></a>
+    <ul>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#people">People</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#pi">PI</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="kicker">Zeravcic group · Gulliver Lab · ESPCI Paris – PSL</div>
+      <h1>Life in<br>a Jar</h1>
+      <p class="role">Theory and simulation of artificial living matter</p>
+      <p class="ask">What if non-biological materials could…</p>
+      <ul class="qs">
+        <li>adapt to changes?</li>
+        <li>repair themselves?</li>
+        <li>self-replicate?</li>
+        <li>learn?</li>
+      </ul>
+      <p class="lede">We design matter with life-like properties, built from particles with programmable interactions.</p>
+      <div class="pills">
+        <a class="primary" href="#research">Our research</a>
+        <a href="#people">People</a>
+        <a href="https://www.gulliver.espci.fr/">Gulliver Lab</a>
+      </div>
+    </div>
+    <div class="hero-video">
+      <video src="media/hero.mp4" poster="media/hero-poster.jpg" autoplay muted loop playsinline aria-label="Simulation: chains of cyan and gold colloidal particles folding into chevrons and triangles"></video>
+    </div>
+  </div>
+  <div class="scroll-hint">scroll ↓</div>
+</header>
+
+<main>
+
+<section id="research">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">01</span><h2>Research</h2></div>
+    <p class="intro">The next generations of materials are expected to respond to their environment, transform on demand, heal, self-replicate, adapt and even learn. These are functionalities that biological systems already have. Yet life is built from just a handful of elements: H, C, O, N, S and P. Its richness comes not from a diversity of ingredients, but from the high <strong>specificity and programmability</strong> of their interactions, which let a small alphabet of atoms encode an immense library of forms and functions.</p>
+    <p class="intro">We take this as a design paradigm. Using theory and simulations of <strong>artificial chemistries</strong>, made of building blocks such as colloidal particles with programmable, DNA-mediated interactions, we explore a vast design space. Our aim is to find the minimal building blocks and interaction rules that give rise to life-like behaviour: targeted self-assembly, folding, catalysis, self-replication, adaptation and learning. More broadly, we look for <strong>general design rules</strong> for artificial matter with functionalities that rival, or even exceed, those of biological systems.</p>
+
+    <div class="tiles">
+      <div class="tile wide">
+        <div class="media"><img src="media/jar.jpg" alt="Illustration of a glass jar filled with coloured colloidal clusters"></div>
+        <div class="body">
+          <h3>Towards life in a jar</h3>
+          <p>We are not trying to answer the question “What is life?”. Instead, we look for designs that reproduce some of life’s characteristic properties in the laboratory, using inanimate components. Von Neumann imagined elementary “parts floating around in a large container”. In our jar, these parts are particles with programmable interactions.</p>
+          <div class="refs"><a href="https://doi.org/10.1103/RevModPhys.89.031001">Rev. Mod. Phys. 2017 →</a></div>
+        </div>
+      </div>
+      <div class="tile">
+        <div class="media"><video preload="none" data-src="media/catch-release.mp4" poster="media/catch-release-poster.jpg" muted loop playsinline aria-label="Simulation of a folded colloidal chain catching and releasing a red particle"></video></div>
+        <div class="body">
+          <h3><span class="dot" style="background:var(--cyan)"></span>Programmable folding</h3>
+          <p>Chains of particles with sequence-encoded interactions fold into chosen shapes and can be given a function. Shown: a chain that catches and releases a particle.</p>
+          <div class="refs"><a href="https://doi.org/10.1038/s41586-022-05198-8">Nature 2022 →</a><a href="https://arxiv.org/abs/2608.28554">arXiv 2026 →</a></div>
+        </div>
+      </div>
+      <div class="tile">
+        <div class="media split"><video preload="none" data-src="media/shells.mp4" poster="media/shells-poster.jpg" muted loop playsinline aria-label="Simulation of cyan, gold and red particles assembling into supracolloidal clusters"></video><video preload="none" data-src="media/tubules.mp4" poster="media/tubules-poster.jpg" muted loop playsinline aria-label="Simulation of cyan and gold particles assembling into supracolloidal clusters"></video></div>
+        <div class="body">
+          <h3><span class="dot" style="background:var(--gold)"></span>Supracolloidal assembly</h3>
+          <p>Which structures can be designed at all? Multicomponent assembly, supracolloidal shells, and how to avoid kinetic traps.</p>
+          <div class="refs"><a href="https://doi.org/10.1038/s41586-022-05198-8">Nature 2022 →</a></div>
+        </div>
+      </div>
+      <div class="tile">
+        <div class="media" style="background:#fff"><video preload="none" data-src="media/catalysis.mp4" poster="media/catalysis-poster.jpg" muted loop playsinline aria-label="Simulation of a catalysed reaction among colloidal particles"></video></div>
+        <div class="body">
+          <h3><span class="dot" style="background:var(--red)"></span>Catalysis from the bottom up</h3>
+          <p>Minimal colloidal catalysts, and the kinetic constraints any catalyst has to satisfy.</p>
+          <div class="refs"><a href="https://doi.org/10.1073/pnas.1611959114">PNAS 2017 →</a><a href="https://doi.org/10.1039/d3sm00194f">Soft Matter 2023 →</a><a href="https://arxiv.org/abs/2312.15940">J. Phys. Chem. B 2023 →</a></div>
+        </div>
+      </div>
+      <div class="tile">
+        <div class="body">
+          <h3><span class="dot" style="background:var(--gold)"></span>Memory &amp; computation</h3>
+          <p>How matter remembers its history, and towards chains of particles that can learn and compute.</p>
+          <div class="refs"><a href="https://doi.org/10.1103/RevModPhys.91.035002">Rev. Mod. Phys. 2019 →</a></div>
+        </div>
+      </div>
+      <div class="tile full">
+        <div class="media"><video preload="none" data-src="media/replication.mp4" poster="media/replication-poster.jpg" muted loop playsinline aria-label="Simulation of self-replicating colloidal clusters, with the number of replicas growing from 1 to 100 over time"></video></div>
+        <div class="body">
+          <h3><span class="dot" style="background:var(--cyan)"></span>Self-replication</h3>
+          <p>Design rules for colloidal structures that template copies of themselves. Here a single seed is copied again and again, and the number of replicas grows from one to a hundred.</p>
+          <div class="refs"><a href="https://doi.org/10.1073/pnas.1313601111">PNAS 2014 →</a><a href="https://doi.org/10.1103/PhysRevLett.117.238004">PRL 2016 →</a></div>
+        </div>
+      </div>
+    </div>
+
+      </div>
+</section>
+
+<section id="people">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">02</span><h2>People</h2></div>
+    <div class="people">
+      <div class="person pi"><div class="avatar g">ZZ</div><div><b>Zorana Zeravcic</b><span>Group leader · Maître de Conférences, ESPCI · <a href="#pi">more about Zorana</a></span></div></div>
+      <div class="person"><div class="avatar c">RvM</div><div><b>Dr. Ryan van Mastrigt</b><span>Postdoc</span></div></div>
+      <div class="person"><div class="avatar g">SP</div><div><b>Dr. Svetlana Petrenko</b><span>Postdoc</span></div></div>
+      <div class="person"><div class="avatar c">RH</div><div><b>Rabeya Hussaini</b><span>PhD student, co-supervised with Jasna Brujic (NYU)</span></div></div>
+      <div class="person"><div class="avatar g">RS</div><div><b>Rui Serizawa</b><span>External member</span></div></div>
+    </div>
+    <h3 class="sub">Alumni</h3>
+    <div class="people">
+      <div class="person"><div class="avatar o">NB</div><div><b>Dr. Natalie Blot</b><span>PhD 2022–25</span></div></div>
+      <div class="person"><div class="avatar o">YS</div><div><b>Dr. Yann Sakref</b><span>PhD 2020–23, with Olivier Rivoire</span></div></div>
+      <div class="person"><div class="avatar o">MMB</div><div><b>Dr. Maitane Muñoz Basagoiti</b><span>PhD 2019–22, with Olivier Rivoire</span></div></div>
+      <div class="person"><div class="avatar o">BT</div><div><b>Dr. Bogdan Tarus</b><span>Postdoc 2016–17</span></div></div>
+    </div>
+    <p style="color:var(--muted);font-size:.93rem;margin-top:1.2rem">Past interns: Hongkun Li, Hashmat Bakshi, Sebastien Billes, Jakub Hajdas, Ojus Bagal.</p>
+    <div class="join">Interested in an internship, PhD or postdoc with us? <a href="#contact">Get in touch</a>.</div>
+  </div>
+</section>
+
+<section id="publications">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">03</span><h2>Publications</h2></div>
+    <p style="color:var(--muted)">Selected papers. The full list is on <a href="https://scholar.google.com/citations?user=SIXfQusAAAAJ&amp;hl=en">Google Scholar</a>.</p>
+    <ul class="pubs">
+      <li><span class="yr">2026</span><div><a class="t" href="https://arxiv.org/abs/2608.28554" style="border:0;color:var(--ink)">Machine learned designs of functional colloidal foldamers</a><span class="a">R. van Mastrigt, <b>Z. Zeravcic</b></span> · <span class="v">arXiv:2608.28554 (preprint)</span></div></li>
+      <li><span class="yr">2024</span><div><a class="t" href="https://press.princeton.edu/isbn/9780691191300" style="border:0;color:var(--ink)">Soft Matter: Concepts, Phenomena, and Applications</a><span class="a">W. van Saarloos, V. Vitelli, <b>Z. Zeravcic</b></span> · <span class="v">Book, Princeton University Press</span> · <a href="https://softmatterbook.online/">softmatterbook.online</a></div></li>
+      <li><span class="yr">2023</span><div><span class="t">On kinetic constraints that catalysis imposes on elementary processes</span><span class="a">Y. Sakref, M. Muñoz-Basagoiti, <b>Z. Zeravcic</b>, O. Rivoire</span> · <span class="v">J. Phys. Chem. B 127</span></div></li>
+      <li><span class="yr">2023</span><div><span class="t">Computational design of a minimal catalyst using colloidal particles with programmable interactions</span><span class="a">M. Muñoz-Basagoiti, O. Rivoire, <b>Z. Zeravcic</b></span> · <span class="v">Soft Matter 19</span></div></li>
+      <li><span class="yr">2023</span><div><span class="t">Memory formation</span><span class="a">S. R. Nagel, S. Sastry, <b>Z. Zeravcic</b>, M. Muthukumar</span> · <span class="v">J. Chem. Phys. 158</span></div></li>
+      <li><span class="yr">2022</span><div><span class="t">Self-assembly of emulsion droplets through programmable folding</span><span class="a">A. McMullen, M. Muñoz Basagoiti, <b>Z. Zeravcic</b>, J. Brujic</span> · <span class="v">Nature 610</span></div></li>
+      <li><span class="yr">2022</span><div><span class="t">Programming directed motion with DNA-grafted particles</span><span class="a">E. Gehrels, W. B. Rogers, <b>Z. Zeravcic</b>, V. N. Manoharan</span> · <span class="v">ACS Nano 16</span></div></li>
+      <li><span class="yr">2021</span><div><span class="t">Natural selection beyond life? A workshop report</span><span class="a">S. Charlat et al., incl. <b>Z. Zeravcic</b></span> · <span class="v">Life 11</span></div></li>
+      <li><span class="yr">2019</span><div><span class="t">Memory formation in matter</span><span class="a">N. C. Keim, J. Paulsen, <b>Z. Zeravcic</b>, S. Sastry, S. R. Nagel</span> · <span class="v">Rev. Mod. Phys. 91</span></div></li>
+      <li><span class="yr">2017</span><div><span class="t">Colloquium: Towards living matter with colloidal particles</span><span class="a"><b>Z. Zeravcic</b>, V. N. Manoharan, M. P. Brenner</span> · <span class="v">Rev. Mod. Phys. 89</span></div></li>
+      <li><span class="yr">2017</span><div><span class="t">Spontaneous emergence of catalytic cycles with colloidal spheres</span><span class="a"><b>Z. Zeravcic</b>, M. P. Brenner</span> · <span class="v">PNAS 114</span></div></li>
+      <li><span class="yr">2015</span><div><span class="t">Multifarious assembly mixtures: Systems allowing retrieval of diverse stored structures</span><span class="a">A. Murugan*, <b>Z. Zeravcic</b>*, M. P. Brenner, S. Leibler</span> · <span class="v">PNAS 112</span></div></li>
+      <li><span class="yr">2014</span><div><span class="t">Self-replicating colloidal clusters</span><span class="a"><b>Z. Zeravcic</b>, M. P. Brenner</span> · <span class="v">PNAS 111</span></div></li>
+    </ul>
+    <details>
+      <summary>Show earlier publications</summary>
+      <ul class="pubs">
+        <li><span class="yr">2017</span><div><span class="t">How specific interactions drive the complex organization of building blocks</span><span class="a"><b>Z. Zeravcic</b></span> · <span class="v">Architectural Design 87</span></div></li>
+        <li><span class="yr">2016</span><div><span class="t">Mutation at expanding front of self-replicating colloidal clusters</span><span class="a">H. Tanaka, <b>Z. Zeravcic</b>, M. P. Brenner</span> · <span class="v">Phys. Rev. Lett. 117</span></div></li>
+        <li><span class="yr">2014</span><div><span class="t">Size limits of self-assembled colloidal structures made using specific interactions</span><span class="a"><b>Z. Zeravcic</b>, V. N. Manoharan, M. P. Brenner</span> · <span class="v">PNAS 111</span></div></li>
+        <li><span class="yr">2014</span><div><span class="t">Contact changes near jamming</span><span class="a">M. S. van Deen, J. Simon, <b>Z. Zeravcic</b>, S. Dagois-Bohy, B. P. Tighe, M. van Hecke</span> · <span class="v">Phys. Rev. E 90</span></div></li>
+        <li><span class="yr">2013</span><div><span class="t">Using shape anisotropy to toughen disordered nanoparticle assemblies</span><span class="a">L. Zhang, G. Feng, <b>Z. Zeravcic</b>, T. Brugarolas, A. J. Liu, D. Lee</span> · <span class="v">ACS Nano 7</span></div></li>
+        <li><span class="yr">2011</span><div><span class="t">Collective oscillations in bubble clouds</span><span class="a"><b>Z. Zeravcic</b>, W. van Saarloos, D. Lohse</span> · <span class="v">J. Fluid Mech. 680</span></div></li>
+        <li><span class="yr">2010</span><div><span class="t">Vibrations in materials with granularity</span><span class="a"><b>Z. Zeravcic</b></span> · <span class="v">PhD thesis, Leiden University</span></div></li>
+        <li><span class="yr">2009</span><div><span class="t">Non-affine response: Jammed packings versus spring networks</span><span class="a">W. Ellenbroek, <b>Z. Zeravcic</b>, M. van Hecke, W. van Saarloos</span> · <span class="v">EPL 87</span></div></li>
+        <li><span class="yr">2009</span><div><span class="t">Excitations of ellipsoid packings near jamming</span><span class="a"><b>Z. Zeravcic</b>, N. Xu, A. J. Liu, S. R. Nagel, W. van Saarloos</span> · <span class="v">EPL 87</span></div></li>
+        <li><span class="yr">2008</span><div><span class="t">Localization behavior of vibrational modes in granular packings</span><span class="a"><b>Z. Zeravcic</b>, W. van Saarloos, D. R. Nelson</span> · <span class="v">EPL 83</span></div></li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<section id="pi">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">04</span><h2>Zorana Zeravcic</h2></div>
+    <div class="about-grid">
+      <div class="photo"><video preload="none" data-src="media/crown.mp4" poster="media/crown-poster.jpg" muted loop playsinline style="width:100%;border-radius:18px;aspect-ratio:1;object-fit:cover" aria-label="Simulation of colloidal particles"></video></div>
+      <div>
+        <p>Zorana is a theoretical physicist and Maître de Conférences at ESPCI Paris, where she has worked since 2016. Since 2018 she has been in the <a href="https://www.gulliver.espci.fr/">Gulliver Lab</a>. Before Paris she was a postdoc in the Living Matter Lab at <a href="https://www.rockefeller.edu/">Rockefeller University</a> and a George F. Carrier Fellow at <a href="https://seas.harvard.edu/">Harvard SEAS</a>. She did her PhD at the <a href="https://www.lorentz.leidenuniv.nl/">Instituut-Lorentz</a> in Leiden, working on vibrations and jamming in disordered granular matter, and studied theoretical physics in Belgrade.</p>
+        <p>She teaches Mechanics of Materials, Python and Deep Learning at ESPCI, and Soft Matter in the <a href="https://www.phys.ens.fr/en/formations/m2-icfp">ICFP Master 2 program</a>, where she co-organises the Soft Matter and Biophysics track.</p>
+        <div class="mini-book">
+          <img src="media/softmatter-book.jpg" alt="Cover of Soft Matter: Concepts, Phenomena, and Applications">
+          <div><b><a href="https://press.princeton.edu/isbn/9780691191300">Soft Matter: Concepts, Phenomena, and Applications</a></b><span>W. van Saarloos, V. Vitelli &amp; Z. Zeravcic · Princeton University Press, 2024. A graduate textbook covering the whole field.</span><div class="refs"><a href="https://softmatterbook.online/">Book website →</a><a href="https://press.princeton.edu/isbn/9780691191300">Princeton University Press →</a></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">05</span><h2>Contact</h2></div>
+    <div class="contact">
+      <div class="card">
+        <h3>Write to us</h3>
+        <p>zorana.zeravcic <span style="color:var(--gold)">[at]</span> espci.fr</p>
+        <p><a href="https://scholar.google.com/citations?user=SIXfQusAAAAJ&amp;hl=en">Google Scholar profile</a></p>
+      </div>
+      <div class="card">
+        <h3>Find us</h3>
+        <address>Gulliver Lab<br>ESPCI Paris – PSL University<br>10 rue Vauquelin<br>75231 Paris Cedex 05, France</address>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap"><span>© Life in a Jar · Zeravcic group</span><span>Animations: simulations from the group</span></div>
+</footer>
+
+<script>
+// Load and play each movie only when it scrolls into view; pause it when it leaves.
+(function(){
+  var vids=document.querySelectorAll('video[data-src]');
+  if(!('IntersectionObserver' in window)){vids.forEach(function(v){v.src=v.dataset.src;v.play();});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;
+    if(e.isIntersecting){if(!v.src){v.src=v.dataset.src;} v.play().catch(function(){});}
+    else{v.pause();}
+  });},{rootMargin:'200px'});
+  vids.forEach(function(v){io.observe(v);});
+})();
+</script>
+</body>
+</html>
